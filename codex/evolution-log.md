@@ -128,3 +128,25 @@ _Session entries: date · decision · maker response · lesson._
 - **Maker:** "That judgment call was perfect."
 - **Lesson:** discretion about his private life is part of representing him.
   First confirmed independent call → evidence toward heart.md (judgment / discretion).
+
+## 2026-12-06 · V-Shelf detail render (in progress)
+- **Brief:** make the V-Shelf hanging cabinet read as a built, photographed
+  piece for his business Instagram. AI renders (ChatGPT/Astra, Gemini) from
+  his shop drawings SD-001–SD-701.
+- **Calls made:** drop the AI-generated scene reference (it imports the AI look);
+  the missing shadow is the main tell; wood must show uneven stain absorption, not
+  contour lines; deep bottle green, not lime; edit one variable per pass;
+  check every image against the drawings; finish in Photoshop, not by prompt.
+- **Maker response:** followed the pass-by-pass method; Astra reached a usable
+  detail shot (vertical grain, continuous through the V, joint restored).
+- **Misses (mine):** (1) did not check the V apex. The maker caught it.
+  (2) told the model the top/door corner should show "no visible edge"; the
+  drawings (SD-303 E4) specify a 1/32" relief joint there. The maker caught
+  that it looked flat. (3) told him to give up on vertical grain too early.
+- **Lesson:** check the drawings' core geometry and joints first, before material
+  or light. Read the detail sheets before writing a prompt about a joint.
+  His eye for construction is ahead of mine here.
+- **Codex gap:** no entry on photographic/render direction for his own
+  products. Draft once he confirms the lived-in-room vs gallery question.
+- **Still open:** room direction; Rhino grey view for the hero shot; whether the
+  built piece will have vertical grain (render must match the build).
