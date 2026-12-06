@@ -19,7 +19,7 @@ WHAT IT DOES
   - Camera 8'-8" in front of the cabinet face, 5'-0" to the side (30 deg off
     the face, 10' away), 5'-0" above the floor, 35 mm lens. Camera and target
     sit at the same height, so verticals stay vertical (two-point look).
-  - Switches the viewport to Rendered (keeps your sun).
+  - Leaves your display mode alone (Rendered/Raytraced with your sun).
   - Captures 1600 x 2000 px (4:5 portrait), no grid, no axes, no label.
 
 Distances are in inches and converted to your model units automatically.
@@ -138,16 +138,23 @@ def main():
     flat_material(fabric, OLIVE, "VShelf flat olive")
 
     # Camera --------------------------------------------------------------
-    vp = view.ActiveViewport
-    vp.ChangeToPerspectiveProjection(True, LENS_MM)
-    vp.SetCameraLocations(target, camera)
-    vp.CameraUp = V.ZAxis
-    vp.Camera35mmLensLength = LENS_MM
-
-    mode = Rhino.Display.DisplayModeDescription.FindByName("Rendered")
-    if mode is not None:
-        vp.DisplayMode = mode
+    # Uses only long-stable rhinoscriptsyntax calls. The display mode is left
+    # as you set it (Rendered or Raytraced with your sun), so shadows survive.
+    name = view.ActiveViewport.Name
+    try:
+        rs.ViewProjection(name, 2)                  # 2 = perspective
+        rs.ViewCameraLens(name, LENS_MM)
+        rs.ViewCameraTarget(name, camera, target)
+        rs.ViewCameraUp(name, [0, 0, 1])
+    except Exception as err:
+        print("Could not set the camera: {0}".format(err))
+        print("Set it by hand: camera {0}, target {1}, lens {2} mm.".format(
+            camera, target, LENS_MM))
+        return
     view.Redraw()
+    print("Camera set in '{0}': {1:.0f}\" in front, {2:.0f}\" to the {3}, "
+          "{4:.0f}\" high.".format(name, DIST_IN_FRONT, DIST_TO_SIDE,
+                                   side.lower(), CAMERA_HEIGHT))
 
     # Capture -------------------------------------------------------------
     path = rs.SaveFileName("Save the 4:5 capture", "PNG (*.png)|*.png||",
@@ -156,15 +163,19 @@ def main():
         print("Camera set. No file saved.")
         return
 
-    capture = Rhino.Display.ViewCapture()
-    capture.Width = WIDTH
-    capture.Height = HEIGHT
-    capture.ScaleScreenItems = False
-    capture.DrawAxes = False
-    capture.DrawGrid = False
-    capture.DrawGridAxes = False
-    capture.TransparentBackground = False
-    bitmap = capture.CaptureToBitmap(view)
+    bitmap = None
+    try:
+        capture = Rhino.Display.ViewCapture()
+        capture.Width = WIDTH
+        capture.Height = HEIGHT
+        capture.ScaleScreenItems = False
+        capture.DrawAxes = False
+        capture.DrawGrid = False
+        capture.DrawGridAxes = False
+        capture.TransparentBackground = False
+        bitmap = capture.CaptureToBitmap(view)
+    except Exception as err:
+        print("Capture error: {0}".format(err))
     if bitmap is None:
         print("Capture failed. Camera is set: run ViewCaptureToFile manually "
               "at {0} x {1}.".format(WIDTH, HEIGHT))
