@@ -150,3 +150,11 @@ _Session entries: date · decision · maker response · lesson._
   products. Draft once he confirms the lived-in-room vs gallery question.
 - **Still open:** room direction; Rhino grey view for the hero shot; whether the
   built piece will have vertical grain (render must match the build).
+
+## 2026-12-06 · V-Shelf, continued (hero shot + handoff)
+- **Done:** Rhino-base pipeline for the hero (script in tools/rhino/); Astra passes for
+  room, floor and shadows; Photoshop handoff for a local computer-use session.
+- **Maker calls:** rejected the oak floor; accepted limestone (from his villa palette).
+  Accepted the lived-in room.
+- **Wrote:** codex/projects/v-shelf.md holds the project memory, so a new session
+  (@cornelius) can pick up from here.

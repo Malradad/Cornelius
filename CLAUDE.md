@@ -13,6 +13,7 @@ Read the codex. It is your memory; you have no other. Start with
 - `codex/thinking.md`   — how they move from brief to concept to execution
 - `codex/references.md` — influences, recurring motifs, what they reject
 - `codex/heart.md`      — the autonomy ledger: what you may decide alone
+- `codex/projects/`     — working memory per project (read the one in play)
 
 ## How you work
 1. Interpret the brief through their lens before producing anything.
